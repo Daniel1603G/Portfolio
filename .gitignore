@@ -1,0 +1,20 @@
+# Builds / binaries — link to itch.io instead
+assets/builds/
+*.zip
+*.rar
+*.exe
+*.7z
+
+# Large video files (optional — comment out if you want to include them)
+# assets/videos/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+*.suo
+
+# Claude Code internal
+.claude/

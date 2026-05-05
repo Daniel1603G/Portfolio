@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daniel Gutierrez — CV (English)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 10pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { font-family: 'Inter', 'Helvetica Neue', sans-serif; background: #ffffff; color: #111111; line-height: 1.5; max-width: 210mm; margin: 0 auto; }
+    a { color: inherit; text-decoration: none; }
+    .page { width: 210mm; min-height: 297mm; padding: 14mm 14mm 12mm 14mm; display: grid; grid-template-columns: 1fr 62mm; grid-template-rows: auto 1fr; gap: 0 10mm; }
+    .header { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: flex-end; padding-bottom: 8px; border-bottom: 2px solid #111; margin-bottom: 10px; }
+    .name { font-size: 26pt; font-weight: 900; letter-spacing: -.04em; line-height: 1; color: #111; }
+    .title-tag { font-size: 8pt; font-family: 'JetBrains Mono', monospace; letter-spacing: .18em; text-transform: uppercase; color: #666; margin-top: 4px; }
+    .header-right { text-align: right; display: flex; flex-direction: column; gap: 2px; align-items: flex-end; }
+    .contact-item { font-size: 7.5pt; font-family: 'JetBrains Mono', monospace; color: #444; letter-spacing: .04em; }
+    .contact-item a { color: #444; }
+    .summary-bar { grid-column: 1 / -1; font-size: 9pt; font-weight: 300; color: #333; line-height: 1.65; padding: 8px 10px; border-left: 2px solid #111; background: #f7f7f7; margin-bottom: 12px; }
+    .main { grid-column: 1; }
+    .sidebar { grid-column: 2; border-left: 1px solid #e0e0e0; padding-left: 8mm; }
+    .section { margin-bottom: 12px; }
+    .section-title { font-size: 7pt; font-family: 'JetBrains Mono', monospace; letter-spacing: .22em; text-transform: uppercase; color: #999; border-bottom: 1px solid #e8e8e8; padding-bottom: 3px; margin-bottom: 7px; }
+    .item { margin-bottom: 9px; }
+    .item-header { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
+    .item-title { font-size: 9.5pt; font-weight: 700; letter-spacing: -.01em; color: #111; }
+    .item-date { font-size: 7pt; font-family: 'JetBrains Mono', monospace; color: #999; white-space: nowrap; flex-shrink: 0; }
+    .item-sub { font-size: 8pt; color: #555; font-weight: 400; margin-bottom: 3px; }
+    .item-sub em { font-style: normal; color: #888; }
+    .project { margin-bottom: 9px; }
+    .project-header { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
+    .project-name { font-size: 9.5pt; font-weight: 700; letter-spacing: -.01em; }
+    .project-engine { font-size: 7pt; font-family: 'JetBrains Mono', monospace; color: #999; white-space: nowrap; }
+    .project-role { font-size: 7.5pt; color: #777; margin-bottom: 2px; }
+    .project-desc { font-size: 8.5pt; color: #333; font-weight: 300; line-height: 1.5; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 3px; }
+    .tag { font-size: 6.5pt; font-family: 'JetBrains Mono', monospace; letter-spacing: .08em; color: #666; border: 1px solid #ddd; padding: 1px 5px; }
+    .project-result { font-size: 7.5pt; font-weight: 600; color: #111; margin-top: 3px; }
+    .skill-group { margin-bottom: 9px; }
+    .skill-list { list-style: none; display: flex; flex-direction: column; gap: 2px; }
+    .skill-list li { font-size: 8pt; color: #333; font-weight: 400; line-height: 1.45; }
+    .skill-list li strong { font-weight: 600; color: #111; }
+    .skill-bar-row { display: flex; align-items: center; justify-content: space-between; gap: 5px; margin-bottom: 3px; }
+    .skill-bar-label { font-size: 8pt; color: #333; font-weight: 500; flex: 1; }
+    .skill-bar-track { width: 40px; height: 2px; background: #e8e8e8; flex-shrink: 0; }
+    .skill-bar-fill { height: 2px; background: #111; }
+    .lang-row { display: flex; justify-content: space-between; align-items: center; padding: 3px 0; border-bottom: 1px solid #f0f0f0; font-size: 8pt; }
+    .lang-row:last-child { border-bottom: 0; }
+    .lang-name { font-weight: 600; color: #111; }
+    .lang-level { font-family: 'JetBrains Mono', monospace; font-size: 7pt; color: #888; }
+    .link-row { display: flex; align-items: center; gap: 5px; padding: 3px 0; border-bottom: 1px solid #f0f0f0; font-size: 7.5pt; }
+    .link-row:last-child { border-bottom: 0; }
+    .link-icon { font-size: 7pt; color: #999; width: 12px; flex-shrink: 0; }
+    .link-text { color: #333; font-family: 'JetBrains Mono', monospace; font-size: 7pt; }
+    @media print { body { margin: 0; } .page { padding: 12mm 12mm 10mm 12mm; } @page { size: A4; margin: 0; } }
+    @media screen { body { background: #e8e8e8; padding: 20px; } .page { background: #fff; box-shadow: 0 4px 40px rgba(0,0,0,.15); } }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <header class="header">
+    <div class="header-left">
+      <div class="name">Daniel Gutierrez</div>
+      <div class="title-tag">Game Developer &nbsp;·&nbsp; Buenos Aires, Argentina</div>
+    </div>
+    <div class="header-right">
+      <span class="contact-item"><a href="mailto:daniel.augusto.gutierrez@gmail.com">daniel.augusto.gutierrez@gmail.com</a></span>
+      <span class="contact-item"><a href="tel:+5491167490226">+54 9 11 6749-0226</a></span>
+      <span class="contact-item"><a href="https://github.com/Daniel1603G">github.com/Daniel1603G</a></span>
+      <span class="contact-item"><a href="https://www.linkedin.com/in/daniel-gutierrez-gamedev/">linkedin.com/in/daniel-gutierrez-gamedev</a></span>
+    </div>
+  </header>
+
+  <div class="summary-bar">
+    Game developer specialized in Unity and Unreal Engine. Experience in gameplay programming, 3D/2D art, UI design and sound design.
+    Currently studying Game Development (UADE, Buenos Aires, 2023–present). Actively working on personal and team projects.
+    Portfolio: <strong>daniel1603g.itch.io</strong>
+  </div>
+
+  <main class="main">
+
+    <section class="section">
+      <div class="section-title">Featured Projects</div>
+
+      <div class="project">
+        <div class="project-header">
+          <span class="project-name">The Secret Dungeon</span>
+          <span class="project-engine">Unreal Engine 5 &nbsp;·&nbsp; 2024</span>
+        </div>
+        <div class="project-role">Game Designer & Programmer — team of 3 · 5 months</div>
+        <div class="project-desc">First-person puzzle-horror game. You wake up alone in a dungeon after losing your team — solve puzzles and escape before the monster finds you. Monster AI built with Behavior Trees and a sight/sound perception system in Blueprints.</div>
+        <div class="project-tags">
+          <span class="tag">Unreal Engine 5</span>
+          <span class="tag">Blueprints</span>
+          <span class="tag">Behavior Trees</span>
+          <span class="tag">AI Perception</span>
+          <span class="tag">Blender</span>
+          <span class="tag">Low-poly</span>
+        </div>
+        <div class="project-result">↳ daniel1603g.itch.io/the-secret-dungeon</div>
+      </div>
+
+      <div class="project">
+        <div class="project-header">
+          <span class="project-name">Project Forge</span>
+          <span class="project-engine">Unity (URP) &nbsp;·&nbsp; 2025 — Present</span>
+        </div>
+        <div class="project-role">3D Art · 2D Art / UI · Sound Design — Team project</div>
+        <div class="project-desc">Isometric adventure RPG with a smithing minigame, quest system, durability-based inventory and zone combat. Responsible for all visual art and sound design across the project.</div>
+        <div class="project-tags">
+          <span class="tag">Blender</span>
+          <span class="tag">Aseprite</span>
+          <span class="tag">UI Toolkit</span>
+          <span class="tag">Sound Design</span>
+          <span class="tag">Low-poly 3D</span>
+          <span class="tag">Git</span>
+        </div>
+        <div class="project-result">↳ github.com/TateCofran/Project-Forge</div>
+      </div>
+
+      <div class="project">
+        <div class="project-header">
+          <span class="project-name">Galactic Defenders</span>
+          <span class="project-engine">Unity &nbsp;·&nbsp; 2023</span>
+        </div>
+        <div class="project-role">Sole Developer — Programming, Game Design, Level Design</div>
+        <div class="project-desc">2D arcade shooter inspired by Space Invaders. Progressive enemy waves, score and lives system, State and Observer design patterns for game state management.</div>
+        <div class="project-tags">
+          <span class="tag">C#</span>
+          <span class="tag">Physics 2D</span>
+          <span class="tag">URP</span>
+          <span class="tag">Design Patterns</span>
+        </div>
+        <div class="project-result">↳ daniel1603g.itch.io/galactic-defender</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">Education</div>
+      <div class="item">
+        <div class="item-header">
+          <span class="item-title">Universidad Argentina de Empresas (UADE)</span>
+          <span class="item-date">MAR 2023 — Present</span>
+        </div>
+        <div class="item-sub">Bachelor's Degree in Game Development</div>
+      </div>
+      <div class="item">
+        <div class="item-header">
+          <span class="item-title">Colegio Aula XXI</span>
+          <span class="item-date">2019 — 2022</span>
+        </div>
+        <div class="item-sub">High School Diploma — Sciences, Arts & Communication</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">Work Experience</div>
+      <div class="item">
+        <div class="item-header">
+          <span class="item-title">Brusco Café</span>
+          <span class="item-date">5 months</span>
+        </div>
+        <div class="item-sub">Barista &amp; Customer Service <em>— fast-paced environment, teamwork</em></div>
+      </div>
+      <div class="item">
+        <div class="item-header">
+          <span class="item-title">Arredondo Pastelería</span>
+          <span class="item-date">4 months</span>
+        </div>
+        <div class="item-sub">Sales &amp; Customer Service <em>— cash handling, inventory management</em></div>
+      </div>
+    </section>
+
+  </main>
+
+  <aside class="sidebar">
+
+    <section class="section">
+      <div class="section-title">Engines</div>
+      <div class="skill-group">
+        <div class="skill-bar-row"><span class="skill-bar-label">Unity</span><div class="skill-bar-track"><div class="skill-bar-fill" style="width:90%"></div></div></div>
+        <div class="skill-bar-row"><span class="skill-bar-label">Unreal Engine 5</span><div class="skill-bar-track"><div class="skill-bar-fill" style="width:78%"></div></div></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">Programming</div>
+      <ul class="skill-list">
+        <li><strong>C#</strong> — gameplay, AI, design patterns</li>
+        <li><strong>Blueprints</strong> — UE5 systems, AI</li>
+        <li>OOP · SOLID · Design Patterns</li>
+        <li>Scrum / Agile · Git · GitHub</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <div class="section-title">Art &amp; Tools</div>
+      <ul class="skill-list">
+        <li><strong>Blender</strong> — modeling, rigging, animation</li>
+        <li><strong>Adobe Illustrator · Photoshop</strong></li>
+        <li><strong>Wwise</strong> — audio design &amp; integration</li>
+        <li><strong>Aseprite</strong> — pixel art, 2D animation</li>
+        <li>Trello · Jira · Git</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <div class="section-title">Languages</div>
+      <div class="lang-row"><span class="lang-name">Spanish</span><span class="lang-level">Native</span></div>
+      <div class="lang-row"><span class="lang-name">English</span><span class="lang-level">B2 — First Certificate</span></div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">Links</div>
+      <div class="link-row"><span class="link-icon">⬡</span><span class="link-text">github.com/Daniel1603G</span></div>
+      <div class="link-row"><span class="link-icon">in</span><span class="link-text">daniel-gutierrez-gamedev</span></div>
+      <div class="link-row"><span class="link-icon">🎮</span><span class="link-text">daniel1603g.itch.io</span></div>
+    </section>
+
+  </aside>
+
+</div>
+</body>
+</html>

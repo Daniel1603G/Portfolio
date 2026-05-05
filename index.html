@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daniel Gutierrez — Game Developer</title>
+  <meta name="description" content="Portfolio of Daniel Gutierrez, game developer. Projects, downloadable builds, reel and contact." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <!-- model-viewer — 3D .glb viewer web component (no build step) -->
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+</head>
+<body>
+
+  <!-- ── PRELOADER ── -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="pre-inner">
+      <div class="pre-logo">DG</div>
+      <div class="pre-bar-wrap"><div class="pre-bar" id="pre-bar"></div></div>
+      <div class="pre-status label-sm" id="pre-status">INITIALIZING…</div>
+    </div>
+  </div>
+
+  <!-- ── SCROLL PROGRESS ── -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- ── AVAILABLE BANNER ── -->
+  <div class="avail-banner" id="avail-banner" aria-label="Available for work">
+    <span class="avail-dot"></span>
+    <span class="avail-text">Available for work</span>
+    <a href="#contact" class="avail-link">Contact →</a>
+    <a href="cv-es.html" target="_blank" class="avail-link avail-cv">CV (ES) ↗</a>
+    <a href="cv-en.html" target="_blank" class="avail-link avail-cv">CV (EN) ↗</a>
+  </div>
+
+  <!-- ── CUSTOM CURSOR ── -->
+  <div class="cursor-dot"  aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+
+  <!-- ── TICKER ── -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>DANIEL GUTIERREZ &nbsp;/&nbsp; GAME DEVELOPER &nbsp;·&nbsp; UNITY &nbsp;·&nbsp; UNREAL ENGINE 5 &nbsp;·&nbsp; C# &nbsp;·&nbsp; BLUEPRINTS &nbsp;·&nbsp; BLENDER &nbsp;·&nbsp; AVAILABLE FOR WORK &nbsp;·&nbsp; SCROLL TO EXPLORE &nbsp;↓ &nbsp;·&nbsp;</span>
+      <span>DANIEL GUTIERREZ &nbsp;/&nbsp; GAME DEVELOPER &nbsp;·&nbsp; UNITY &nbsp;·&nbsp; UNREAL ENGINE 5 &nbsp;·&nbsp; C# &nbsp;·&nbsp; BLUEPRINTS &nbsp;·&nbsp; BLENDER &nbsp;·&nbsp; AVAILABLE FOR WORK &nbsp;·&nbsp; SCROLL TO EXPLORE &nbsp;↓ &nbsp;·&nbsp;</span>
+    </div>
+  </div>
+
+  <!-- ── NAV ── -->
+  <header class="nav" id="nav">
+    <a href="#home" class="logo">
+      <div class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="1" y="1" width="4" height="4" fill="white"/>
+          <rect x="7" y="1" width="4" height="4" fill="white" opacity=".5"/>
+          <rect x="1" y="7" width="4" height="4" fill="white" opacity=".5"/>
+          <rect x="7" y="7" width="4" height="4" fill="white"/>
+        </svg>
+      </div>
+      <span>Daniel Gutierrez</span>
+      <span class="logo-sub">/ game dev</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Secciones">
+      <a href="#about">About</a>
+      <a href="#work">Work</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#builds">Builds</a>
+      <a href="#diary">Diary</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="nav-right">
+      <span class="dot-live" aria-hidden="true"></span>
+      <span id="clock-now">00:00</span>
+    </div>
+  </header>
+
+  <!-- ── HERO ── -->
+  <section class="hero" id="home">
+
+    <!-- particle canvas background -->
+    <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
+
+    <div class="hero-eyebrow">
+      <div class="hero-tag">
+        <span class="dot-sm" aria-hidden="true"></span>
+        <span>Game Developer</span>
+      </div>
+      <span class="label-sm" id="current-date">APR 2026</span>
+    </div>
+
+    <div class="hero-body">
+      <div class="hero-lead">
+        <p>
+          Diseño, programo y rompo mecánicas hasta que el juego
+          <strong>se siente bien</strong>. Trabajo en Unity y Unreal.
+          Especializado en gameplay programming y game feel.
+        </p>
+        <div class="hero-cta">
+          <a href="#work" class="btn btn-primary">See the work →</a>
+          <a href="#contact" class="btn btn-secondary">Get in touch</a>
+        </div>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-cell">
+          <span class="stat-num">02</span>
+          <span class="stat-label">Projects</span>
+        </div>
+        <div class="stat-cell">
+          <span class="stat-num">3</span>
+          <span class="stat-label">Years studying</span>
+        </div>
+        <div class="stat-cell">
+          <span class="stat-num">3</span>
+          <span class="stat-label">Engines</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-cue" aria-hidden="true">
+      <span class="cue-line"></span>
+      <span class="label-sm">Scroll to explore</span>
+    </div>
+
+  </section>
+
+  <!-- ── CURRENTLY BUILDING ── -->
+  <div class="building-strip reveal" id="building-strip">
+    <div class="building-inner">
+      <span class="building-label label-sm">Currently building</span>
+      <div class="building-info">
+        <span class="building-name" id="building-name">project-forge</span>
+        <span class="building-sep">/</span>
+        <span class="building-desc" id="building-desc">Loading…</span>
+      </div>
+      <div class="building-meta">
+        <span class="building-commits label-sm" id="building-commits"></span>
+        <a class="building-link" id="building-link" href="https://github.com/TateCofran/Project-Forge" target="_blank" rel="noopener">↗ GitHub</a>
+      </div>
+    </div>
+    <div class="building-progress-wrap">
+      <div class="building-progress-bar" id="building-progress"></div>
+    </div>
+  </div>
+
+  <!-- ── ABOUT ── -->
+  <section class="section" id="about">
+    <div class="section-eyebrow">
+      <span class="label-sm">01 &nbsp;/&nbsp; About</span>
+    </div>
+
+    <div class="about-layout">
+
+      <!-- Bio -->
+      <div class="about-intro reveal">
+        <p>
+          Started modding games when I should have been doing homework. Now I design
+          and program interactive experiences that mix <strong>game feel</strong>,
+          emergent systems and a careful aesthetic.
+          Obsessed with the feeling of control: how three frames of coyote time
+          can change everything.
+        </p>
+        <p>
+          I work across engine, design and art. I enjoy the ugly side of development —
+          debugger, optimization, profiler — and the pretty side too: polishing
+          until it shines.
+        </p>
+      </div>
+
+      <!-- Side panels -->
+      <div class="about-panels">
+
+        <div class="glass-panel reveal" data-delay="1">
+          <div class="panel-header">
+            <h4>Stack &amp; Tools</h4>
+          </div>
+          <div class="panel-body">
+            <div class="stack-item"><span class="stack-num">01</span><span class="stack-name">Unity / C#</span></div>
+            <div class="stack-item"><span class="stack-num">02</span><span class="stack-name">Unreal Engine / Blueprints</span></div>
+            <div class="stack-item"><span class="stack-num">03</span><span class="stack-name">Blender (low-poly)</span></div>
+            <div class="stack-item"><span class="stack-num">04</span><span class="stack-name">Adobe Illustrator &amp; Photoshop</span></div>
+            <div class="stack-item"><span class="stack-num">05</span><span class="stack-name">Wwise</span></div>
+            <div class="stack-item"><span class="stack-num">06</span><span class="stack-name">Aseprite &amp; Pixel Art</span></div>
+            <div class="stack-item"><span class="stack-num">07</span><span class="stack-name">Git · Jira · itch.io</span></div>
+          </div>
+        </div>
+
+
+      </div>
+
+      <!-- Numbers -->
+      <div class="about-numbers reveal">
+        <div class="num-card">
+          <span class="num">02</span>
+          <span class="lbl">Projects</span>
+        </div>
+        <div class="num-card">
+          <span class="num">3</span>
+          <span class="lbl">Years studying</span>
+        </div>
+        <div class="num-card">
+          <span class="num">3</span>
+          <span class="lbl">Engines</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── SEPARATOR ── -->
+  <div class="section-sep-big" aria-hidden="true">
+    <span class="sep-num">02</span>
+    <span class="sep-label">Work</span>
+  </div>
+
+  <!-- ── WORK ── -->
+  <section class="section" id="work">
+    <div class="section-eyebrow">
+      <span class="label-sm">02 &nbsp;/&nbsp; Work</span>
+    </div>
+    <h2 class="section-heading reveal">Selected <strong>Projects</strong></h2>
+
+    <div class="work-toolbar">
+      <div class="filter-row" id="filter-row">
+        <button class="chip active" data-filter="all">All <sup id="proj-count"></sup></button>
+        <button class="chip" data-filter="unity">Unity</button>
+        <button class="chip" data-filter="unreal">Unreal</button>
+      </div>
+    </div>
+
+    <div class="projects-grid" id="projects-grid">
+      <!-- JS inject -->
+    </div>
+  </section>
+
+  <!-- ── SEPARATOR ── -->
+  <div class="section-sep-big" aria-hidden="true">
+    <span class="sep-num">03</span>
+    <span class="sep-label">Gallery</span>
+  </div>
+
+  <!-- ── GALLERY ── -->
+  <section class="section" id="gallery">
+    <div class="section-eyebrow">
+      <span class="label-sm">03 &nbsp;/&nbsp; Gallery</span>
+    </div>
+    <h2 class="section-heading reveal">Screenshots, <strong>3D &amp; Process</strong></h2>
+
+    <div class="gallery-toolbar">
+      <div class="filter-row" id="gallery-filter-row">
+        <button class="chip active" data-gfilter="all">All</button>
+        <button class="chip" data-gfilter="model3d">3D Models</button>
+        <button class="chip" data-gfilter="video">Animation</button>
+      </div>
+    </div>
+
+    <div class="gallery-grid" id="gallery-grid">
+      <!-- JS inject -->
+    </div>
+  </section>
+
+  <!-- ── SEPARATOR ── -->
+  <div class="section-sep-big" aria-hidden="true">
+    <span class="sep-num">04</span>
+    <span class="sep-label">Builds</span>
+  </div>
+
+  <!-- ── BUILDS ── -->
+  <section class="section" id="builds">
+    <div class="section-eyebrow">
+      <span class="label-sm">04 &nbsp;/&nbsp; Builds</span>
+    </div>
+
+    <div class="builds-lead">
+      <h2 class="section-heading reveal">Download <strong>&amp; Play</strong></h2>
+      <p>Zips listos para ejecutar. Sin launcher, sin DRM.</p>
+    </div>
+
+    <div class="builds-list" id="builds-grid">
+      <!-- JS inject -->
+    </div>
+  </section>
+
+  <!-- ── DIARY ── -->
+  <section class="section" id="diary">
+    <div class="section-eyebrow">
+      <span class="label-sm">05 &nbsp;/&nbsp; Diary</span>
+    </div>
+    <h2 class="section-heading reveal">Reel &amp; <strong>Devlogs</strong></h2>
+
+    <div class="videos-grid" id="videos-grid">
+      <!-- JS inject -->
+    </div>
+  </section>
+
+  <!-- ── CONTACT ── -->
+  <section class="section" id="contact">
+    <div class="section-eyebrow">
+      <span class="label-sm">06 &nbsp;/&nbsp; Contact</span>
+    </div>
+
+    <div class="contact-layout">
+      <div>
+        <h2 class="contact-heading">
+          Get to<br/><em>know me.</em>
+        </h2>
+        <p class="contact-sub">
+          Have a project, an idea, or just want to talk about game dev?
+          Reach out — I read everything.
+        </p>
+
+        <div class="contact-links">
+          <div class="contact-link-row">
+            <span class="lk-label">Email</span>
+            <a href="mailto:daniel.augusto.gutierrez@gmail.com"
+               class="email-copy" data-email="daniel.augusto.gutierrez@gmail.com"
+               title="Click to copy">daniel.augusto.gutierrez@gmail.com</a>
+          </div>
+          <div class="contact-link-row">
+            <span class="lk-label">GitHub</span>
+            <a href="https://github.com/Daniel1603G" target="_blank" rel="noopener">github.com/Daniel1603G</a>
+          </div>
+          <div class="contact-link-row">
+            <span class="lk-label">LinkedIn</span>
+            <a href="https://www.linkedin.com/in/daniel-gutierrez-gamedev/" target="_blank" rel="noopener">daniel-gutierrez-gamedev</a>
+          </div>
+          <div class="contact-link-row">
+            <span class="lk-label">Instagram</span>
+            <a href="https://www.instagram.com/daniiel.gtzz/" target="_blank" rel="noopener">@daniiel.gtzz</a>
+          </div>
+          <div class="contact-link-row">
+            <span class="lk-label">X</span>
+            <a href="https://x.com/daniel1603_" target="_blank" rel="noopener">@daniel1603_</a>
+          </div>
+          <div class="contact-link-row">
+            <span class="lk-label">itch.io</span>
+            <a href="https://daniel1603g.itch.io/" target="_blank" rel="noopener">daniel1603g.itch.io</a>
+          </div>
+          <div class="contact-link-row">
+            <span class="lk-label">CV</span>
+            <a href="cv-es.html" target="_blank" rel="noopener">CV en Español ↗</a>
+          </div>
+          <div class="contact-link-row">
+            <span class="lk-label">CV</span>
+            <a href="cv-en.html" target="_blank" rel="noopener">CV in English ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <form class="contact-form" id="contact-form" onsubmit="return App.sendMessage(event)">
+        <div class="field">
+          <label class="field-label" for="f-name">Name</label>
+          <input id="f-name" type="text" name="name" placeholder="Your name" required />
+        </div>
+        <div class="field">
+          <label class="field-label" for="f-email">Email</label>
+          <input id="f-email" type="email" name="email" placeholder="your@email.com" required />
+        </div>
+        <div class="field">
+          <label class="field-label" for="f-msg">Message</label>
+          <textarea id="f-msg" name="msg" rows="5" placeholder="Hello, I would like to..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Send message →</button>
+        <p class="form-status" id="form-status"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-logo">
+          <div class="logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="1" y="1" width="4" height="4" fill="white"/>
+              <rect x="7" y="7" width="4" height="4" fill="white"/>
+            </svg>
+          </div>
+          Daniel Gutierrez
+        </div>
+        <p class="footer-copy">
+          Game developer. Indie. Open to opportunities.<br/>
+          Built with code, coffee and too much coyote time.
+        </p>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> Daniel Gutierrez</span>
+        <span class="label-sm">Game Developer Portfolio</span>
+        <span class="back-top label-sm" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Back to top</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ── PREVIEW MODAL ── -->
+  <div class="preview-backdrop" id="preview-backdrop" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="preview-modal" id="preview-modal">
+      <div class="pm-topbar">
+        <div class="pm-dots" aria-hidden="true">
+          <span class="pmd r"></span>
+          <span class="pmd y"></span>
+          <span class="pmd g"></span>
+        </div>
+        <span class="pm-title mono" id="pm-title">—</span>
+        <button class="pm-close" id="pm-close" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="pm-media" id="pm-media"></div>
+      <div class="pm-body" id="pm-body">
+        <div class="pm-meta">
+          <span class="pm-badge mono" id="pm-engine">—</span>
+          <span class="pm-year mono"  id="pm-year">—</span>
+          <span class="pm-type mono"  id="pm-type">PROJECT</span>
+        </div>
+        <h2 class="pm-name" id="pm-name">—</h2>
+        <p  class="pm-desc" id="pm-desc">—</p>
+        <div class="pm-tags"    id="pm-tags"></div>
+        <div class="pm-actions" id="pm-actions"></div>
+      </div>
+      <div class="pm-nav">
+        <button class="pm-arrow" id="pm-prev" aria-label="Anterior">←</button>
+        <span   class="pm-counter" id="pm-counter">1 / 1</span>
+        <button class="pm-arrow" id="pm-next" aria-label="Siguiente">→</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── CASE STUDY PANEL ── -->
+  <div class="cs-backdrop" id="cs-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="cs-title">
+    <div class="cs-panel" id="cs-panel">
+
+      <!-- top bar -->
+      <div class="cs-topbar">
+        <button class="cs-back" id="cs-back" aria-label="Close">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+          Back
+        </button>
+        <span class="cs-topbar-id mono" id="cs-topbar-id">—</span>
+        <div class="cs-topbar-links" id="cs-topbar-links"></div>
+      </div>
+
+      <!-- scrollable content -->
+      <div class="cs-scroll" id="cs-scroll">
+
+        <!-- hero image -->
+        <div class="cs-hero-img" id="cs-hero-img">
+          <div class="cs-hero-placeholder" id="cs-hero-placeholder"></div>
+          <img id="cs-img" src="" alt="" />
+          <div class="cs-hero-overlay">
+            <div class="cs-hero-meta">
+              <span class="cs-ribbon" id="cs-ribbon"></span>
+              <span class="cs-engine mono" id="cs-engine"></span>
+              <span class="cs-year mono" id="cs-year"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- header -->
+        <div class="cs-header">
+          <h1 class="cs-title" id="cs-title">—</h1>
+          <p class="cs-desc" id="cs-desc"></p>
+        </div>
+
+        <!-- two-col body -->
+        <div class="cs-body">
+
+          <!-- left: main story -->
+          <div class="cs-main">
+
+            <!-- challenge -->
+            <div class="cs-block reveal">
+              <h3 class="cs-block-label">The Challenge</h3>
+              <p class="cs-block-text" id="cs-challenge"></p>
+            </div>
+
+            <!-- role -->
+            <div class="cs-block reveal">
+              <h3 class="cs-block-label">My Role</h3>
+              <p class="cs-block-text" id="cs-role"></p>
+            </div>
+
+            <!-- process -->
+            <div class="cs-block reveal">
+              <h3 class="cs-block-label">Process</h3>
+              <ol class="cs-process" id="cs-process"></ol>
+            </div>
+
+            <!-- outcome -->
+            <div class="cs-block reveal">
+              <h3 class="cs-block-label">Outcome</h3>
+              <p class="cs-block-text cs-outcome" id="cs-outcome"></p>
+            </div>
+
+          </div><!-- /cs-main -->
+
+          <!-- right: sidebar -->
+          <aside class="cs-sidebar">
+
+            <!-- tech stack -->
+            <div class="cs-side-block reveal">
+              <h4 class="cs-side-label">Tech Stack</h4>
+              <ul class="cs-tech" id="cs-tech"></ul>
+            </div>
+
+            <!-- miro board -->
+            <div class="cs-side-block cs-miro-wrap reveal" id="cs-miro-wrap" style="display:none">
+              <h4 class="cs-side-label">Process Board</h4>
+              <div class="cs-miro-frame" id="cs-miro-frame"></div>
+            </div>
+
+            <!-- actions -->
+            <div class="cs-side-block">
+              <div class="cs-actions" id="cs-actions"></div>
+            </div>
+
+          </aside>
+
+        </div><!-- /cs-body -->
+
+        <!-- media strip -->
+        <div class="cs-media-section" id="cs-media-section" style="display:none">
+          <h3 class="cs-block-label">Media</h3>
+          <div class="cs-media-grid" id="cs-media-grid"></div>
+        </div>
+
+        <!-- footer space -->
+        <div style="height:80px"></div>
+
+      </div><!-- /cs-scroll -->
+
+    </div><!-- /cs-panel -->
+  </div><!-- /cs-backdrop -->
+
+  <!-- ── KONAMI ── -->
+  <div class="konami-wrap" id="konami" aria-hidden="true">
+    <div class="konami-inner">
+      <p class="mono">cheat code activated.</p>
+      <p>¿Viste todo? Buen ojo.<br/>Presioná <kbd>ESC</kbd> para salir.</p>
+    </div>
+  </div>
+
+  <script src="data/projects.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
