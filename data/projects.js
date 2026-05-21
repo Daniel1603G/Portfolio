@@ -108,7 +108,8 @@ window.PORTFOLIO_DATA = {
       miroId: null,
       video: null,
       playLink: null,
-      sourceLink: "https://github.com/TateCofran/Project-Forge"
+      sourceLink: "https://github.com/TateCofran/Project-Forge",
+      figmaLink: "https://www.figma.com/design/vXl5TW5OHbfcKfl0itR0NZ/Arte-3D-Project-Forge?node-id=0-1&m=draw"
     }
   ],
 

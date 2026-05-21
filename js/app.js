@@ -1134,6 +1134,7 @@
       const linkParts = [];
       if (p.playLink)   linkParts.push(`<a class="cs-topbar-btn" href="${p.playLink}" target="_blank" rel="noopener">↗ Play on itch.io</a>`);
       if (p.sourceLink) linkParts.push(`<a class="cs-topbar-btn cs-topbar-ghost" href="${p.sourceLink}" target="_blank" rel="noopener">↗ Source</a>`);
+      if (p.figmaLink)  linkParts.push(`<a class="cs-topbar-btn cs-topbar-figma" href="${p.figmaLink}" target="_blank" rel="noopener">✦ Design Files</a>`);
       linksEl.innerHTML = linkParts.join('');
 
       // sidebar actions (same, but full buttons)
@@ -1141,6 +1142,7 @@
       const actParts = [];
       if (p.playLink)   actParts.push(`<a class="btn btn-primary" href="${p.playLink}" target="_blank" rel="noopener">↗ Play on itch.io</a>`);
       if (p.sourceLink) actParts.push(`<a class="btn btn-secondary" href="${p.sourceLink}" target="_blank" rel="noopener">↗ View Source</a>`);
+      if (p.figmaLink)  actParts.push(`<a class="btn btn-secondary" href="${p.figmaLink}" target="_blank" rel="noopener" style="border-color:var(--c-accent);color:var(--c-accent);">✦ Design Files ↗</a>`);
       if (!actParts.length) actParts.push(`<span class="cs-no-link">No public build yet.</span>`);
       actEl.innerHTML = actParts.join('');
 
