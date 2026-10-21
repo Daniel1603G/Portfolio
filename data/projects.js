@@ -20,7 +20,7 @@ window.PORTFOLIO_DATA = {
       title: "Deep Forge",
       status: "In development",
       live: true,
-      cover: null,
+      cover: "assets/images/projects/thumbnails/deep-forge.png",
       meta: [
         ["Role",    "3D Art · 2D Art / UI · Sound Design"],
         ["Engine",  "Unity (URP), C#, Git / GitHub"],
