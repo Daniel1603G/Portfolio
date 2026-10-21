@@ -1,175 +1,138 @@
 /* =============================================================
-   PROJECTS DATA
-   Edita este archivo para agregar tus propios proyectos.
+   PORTFOLIO DATA — single source for projects + art gallery.
 
-   GALLERY ITEMS — cada item puede tener:
-     type: "screenshot" | "model3d" | "miro"
-     - screenshot: { image, caption, project }
-     - model3d:    { model, poster, caption, project }
-     - miro:       { miroId OR miroUrl, caption, project }
+   PROJECT fields
+     id, title, status, cover (image path or null → placeholder)
+     meta:     [ [label, value], ... ]  rows of the details table
+     systems:  chips shown under the table
+     desc:     paragraphs
+     breakdown (optional): [{ label, body }] — expandable list
+     links:    { play, playLabel, source, design }
    ============================================================= */
 
 window.PORTFOLIO_DATA = {
   projects: [
     /* ─────────────────────────────────────────────
-       PROYECTO 1 — The Secret Dungeon (Unreal)
+       DEEP FORGE — Unity, in development (team repo)
+    ───────────────────────────────────────────── */
+    {
+      id: "deep-forge",
+      title: "Deep Forge",
+      status: "In development",
+      live: true,
+      cover: null,
+      meta: [
+        ["Role",    "3D Art · 2D Art / UI · Sound Design"],
+        ["Engine",  "Unity (URP), C#, Git / GitHub"],
+        ["Team",    "8 people"],
+        ["Context", "UADE seminar"]
+      ],
+      systems: ["Low-poly 3D", "UI system", "Smithing minigame UI", "Sound design", "Large-team workflow"],
+      desc: [
+        "Isometric adventure RPG with a smithing minigame, a quest system, durability-based inventory and zone combat. I own the visual and audio side of the project.",
+        "Modeled and textured low-poly props and environments in Blender, designed the full UI (quest HUD, inventory, durability bar, enemy range markers, smithing minigame) and created and integrated every sound effect — from hammer strikes and metal cooling to UI feedback."
+      ],
+      links: {
+        play: "https://zeus-agus.itch.io/deep-forge",
+        playLabel: "View on itch.io",
+        source: "https://github.com/TateCofran/Project-Forge",
+        sourcePrivate: true,   // repo is private: shown as a card, not linked
+        design: "https://www.figma.com/design/vXl5TW5OHbfcKfl0itR0NZ/Arte-3D-Project-Forge?node-id=0-1&m=draw"
+      }
+    },
+
+    /* ─────────────────────────────────────────────
+       URBAN LOCKDOWN — Unity FPS, enemy AI showcase
+    ───────────────────────────────────────────── */
+    {
+      id: "urban-lockdown",
+      title: "Urban Lockdown",
+      status: "Prototype · AI showcase",
+      cover: null,
+      meta: [
+        ["Role",   "Enemy AI · Level Design · Player & Weapons"],
+        ["Engine", "Unity 2022.3 LTS, C#"],
+        ["Team",   "2 people"],
+        ["Period", "Sep – Dec 2025"]
+      ],
+      systems: ["Finite State Machines", "Decision Trees", "A* Pathfinding", "3D Flocking", "Line of Sight", "Steering & Avoidance", "Object Pooling"],
+      desc: [
+        "First-person shooter prototype built to showcase enemy AI. Four enemy archetypes, each with its own brain, share one level — and each one forces the player to play differently.",
+        "Besides the AI, I built the player controller (state-based walk, sprint and jump), a modular weapon system with five weapon types, and the level layout the enemies patrol."
+      ],
+      breakdown: [
+        { label: "Ranged guards",  body: "Finite state machine (idle, patrol, chase, attack, alert, flee) driven by a decision tree. When shot, they turn toward the threat; at low health they break off and flee." },
+        { label: "Melee guards",   body: "Navigate the level with a grid-based A* pathfinder, re-planning the route only when the player drifts far enough from the last target." },
+        { label: "Runners",        body: "Detect the player and run away, using a short perception memory so they don't stop the moment you leave their view." },
+        { label: "Drone swarms",   body: "3D boids with separation, cohesion and alignment. They patrol in formation, chase as a group and switch to kamikaze dives with an alarm and area-damage explosion. Pooled for performance." },
+        { label: "Perception",     body: "Line-of-sight checks with per-agent randomized view range and field of view, so no two guards see exactly the same." }
+      ],
+      links: {
+        play: "https://zeus-agus.itch.io/urban-lockdo",
+        playLabel: "Play on itch.io"
+      }
+    },
+
+    /* ─────────────────────────────────────────────
+       THE SECRET DUNGEON — Unreal Engine 5
     ───────────────────────────────────────────── */
     {
       id: "the-secret-dungeon",
       title: "The Secret Dungeon",
-      year: "2024",
-      engine: "Unreal",
-      tags: ["Unreal", "Puzzle", "Horror", "First Person"],
-      filters: ["unreal"],
-      ribbon: "RELEASED",
-      image: "assets/images/projects/thumbnails/the-secret-dungeon.png",
-      banner: "assets/images/projects/banners/the-secret-dungeon.png",
-      desc: "You wake up alone in a dungeon — your team is gone. Solve puzzles, stay hidden, and find a way out before the monster does.",
-      link: "https://daniel1603g.itch.io/the-secret-dungeon",
-
-      /* ── CASE STUDY ── */
-      role: "Game Designer & Programmer — team of 3, 5 months",
-      challenge: "Build a tense first-person puzzle-horror game in 5 months with a 3-person team. Core tension: the player must think clearly under pressure while an AI monster actively hunts them.",
-      process: [
-        { label: "Concept & GDD", body: "Defined the single loop: solve or hide. Every puzzle and room was designed around the monster's patrol range. Scope locked in week one to avoid feature creep." },
-        { label: "Monster AI", body: "Built with Behavior Trees and Blueprints. Perception system uses sight and sound — player footsteps trigger alerts, hiding breaks line of sight. Iterated patrol routes across 3 playtests." },
-        { label: "Puzzle Design", body: "Each puzzle has two states: safe (monster far) and dangerous (monster nearby). Designed so any puzzle can be interrupted and resumed — no soft locks." },
-        { label: "Polish & Ship", body: "Final month: audio tension system (music reacts to monster proximity), low-poly art pass with the asset pack, performance profiling for stable framerate." }
+      status: "Published on itch.io",
+      cover: "assets/images/projects/thumbnails/the-secret-dungeon.png",
+      meta: [
+        ["Role",   "Game Design · Programming"],
+        ["Engine", "Unreal Engine 5, Blueprints"],
+        ["Team",   "4 people"],
+        ["Time",   "5 months"]
       ],
-      outcome: "Completed and released. 5-month production with a 3-person team. Full game loop: intro, 3 puzzle rooms, escape sequence.",
-      tech: ["Unreal Engine 5", "Blueprints", "Behavior Trees", "AI Perception", "Blender", "Low-poly Asset Pack"],
-      media: [],
-      miroId: null,
-      video: "assets/videos/Intro-SecretDungeon.mp4",
-      playLink: "https://daniel1603g.itch.io/the-secret-dungeon",
-      sourceLink: null
+      systems: ["Behavior Trees", "AI Perception (sight & sound)", "Puzzle design", "Stealth & hiding"],
+      desc: [
+        "First-person puzzle-horror. You wake up alone in a dungeon after losing your team — solve puzzles and find a way out before the monster finds you.",
+        "Designed the core loop of solve-or-hide and built the monster with Behavior Trees and a perception system that reacts to both sight and sound. Every puzzle can be interrupted and resumed, so the monster's patrol is always the real pressure."
+      ],
+      links: {
+        play: "https://daniel1603g.itch.io/the-secret-dungeon",
+        playLabel: "Play on itch.io",
+        source: "https://github.com/V2Zeus-Agus/The-Secret-Dungeon"
+      }
     },
+
     /* ─────────────────────────────────────────────
-       PROYECTO 2 — Galactic Defenders (Unity)
+       GALACTIC DEFENDERS — Unity 2D
     ───────────────────────────────────────────── */
     {
       id: "galactic-defenders",
       title: "Galactic Defenders",
-      year: "2023",
-      engine: "Unity",
-      tags: ["unity", "c#", "arcade", "shooter", "2d"],
-      filters: ["unity"],
-      ribbon: "RELEASED",
-      image: "assets/images/projects/thumbnails/galactic-defenders.png",
-      banner: "assets/images/projects/banners/galactic-defenders.png",
-      desc: "Defend Earth from waves of alien invaders. Fast-paced 2D arcade shooter with escalating difficulty, power-ups and a score system that keeps you coming back.",
-      link: "https://daniel1603g.itch.io/galactic-defender",
-
-      
-      role: "Sole Developer — Programming, Game Design, Level Design",
-      challenge: "Build a complete 2D arcade shooter as a first Unity project. Learn the full development pipeline: design → code → playtesting → ship.",
-      process: [
-        { label: "Loop Design", body: "Defined the core loop on one page: enemy waves, power-ups, limited lives. Inspired by Space Invaders but with free player movement." },
-        { label: "Programming", body: "Player movement, progressive wave spawner, collision system, score and lives. State and Observer design patterns for game state management." },
-        { label: "Level Design", body: "Waves designed as scalable levels — speed, density and fire patterns increase progressively. Iterative balancing with playtesters." },
-        { label: "Ship", body: "Complete build, published and playable. First finished project — most important for learning the full pipeline end to end." }
+      status: "Published on itch.io",
+      cover: "assets/images/projects/thumbnails/galactic-defenders.png",
+      meta: [
+        ["Role",   "Programming · Game Design · Level Design"],
+        ["Engine", "Unity 2D, C#"],
+        ["Team",   "4 people"],
+        ["Year",   "2023"]
       ],
-      outcome: "First complete published game. Foundation for all subsequent learning in gameplay programming and systems design.",
-      tech: ["Unity", "C#", "Physics 2D", "URP", "Design Patterns (State, Observer)"],
-      media: [],
-      miroId: null,
-      video: null,
-      playLink: "https://daniel1603g.itch.io/galactic-defender",
-      sourceLink: null
-    },
-
-    /* ─────────────────────────────────────────────
-       PROYECTO 3 — Project Forge (Unity, WIP)
-    ──────────────────────────────────────────── */
-    {
-      id: "project-forge",
-      title: "Project Forge",
-      year: "2025",
-      engine: "Unity",
-      tags: ["unity", "rpg", "isometric", "3d", "crafting"],
-      filters: ["unity"],
-      ribbon: "WIP",
-      image: "assets/images/projects/project-forge.jpg",
-      desc: "Isometric adventure RPG with a smithing minigame, quest system, durability-based inventory and zone combat. Team project — currently in active development.",
-      link: "https://github.com/TateCofran/Project-Forge",
-
-      /* ── CASE STUDY ── */
-      role: "3D Art · 2D Art / UI · Sound Design — Team project",
-      challenge: "Build a cohesive low-poly isometric RPG with functional UI that communicates complex systems (inventory, quests, durability, smithing), and sound design that reinforces every mechanic.",
-      process: [
-        { label: "3D Art", body: "Modeled and textured props and environments in low-poly style. Ruins, terrain and world objects integrated into Unity's pipeline alongside Synty assets as a base." },
-        { label: "2D Art / UI", body: "Designed the full UI system: quest HUD, inventory panel, durability bar, enemy range indicators, smithing minigame UI. Visual consistency across all game states." },
-        { label: "Sound Design", body: "Created and integrated all sound effects: inventory interactions, smithing minigame (hammer, metal cooling, confirm/error), UI, player, environment." },
-        { label: "Team Pipeline", body: "Collaborative work on a shared GitHub repo. Coordinated assets with programmers for clean integration of models, sprites and audio into existing systems." }
+      systems: ["Charged dash with i-frames", "4 enemy types", "3 boss fights", "Score-triggered events", "Object pooling"],
+      desc: [
+        "2D arcade shooter inspired by Space Invaders, with free movement. Waves of kamikazes, wall formations, snipers and fly-throughs close in while meteor showers and electrical storms kick in as your score climbs.",
+        "Three boss fights with distinct attack patterns, a charged dash that grants invulnerability and destroys enemies on contact, and difficulty balanced through playtesting."
       ],
-      outcome: "In active development. Isometric RPG with multiple interconnected systems: smithing, quests, zone combat, durability-based inventory and item database.",
-      tech: ["Unity (URP)", "Blender", "Aseprite", "FMOD / Custom Audio", "Synty Assets", "Git / GitHub"],
-      media: [],
-      miroId: null,
-      video: null,
-      playLink: null,
-      sourceLink: "https://github.com/TateCofran/Project-Forge",
-      figmaLink: "https://www.figma.com/design/vXl5TW5OHbfcKfl0itR0NZ/Arte-3D-Project-Forge?node-id=0-1&m=draw"
+      links: {
+        play: "https://daniel1603g.itch.io/galactic-defender",
+        playLabel: "Play on itch.io",
+        source: "https://github.com/V2Zeus-Agus/Galactic-Defenders"
+      }
     }
   ],
 
   /* ─────────────────────────────────────────────────────────────
-     GALLERY
-     Add screenshots, 3D models (.glb) and Miro boards here.
-     Pon tus archivos en:
-       assets/images/gallery/   ← screenshots
-       assets/models/           ← archivos .glb / .gltf
+     ART — 3D models (.glb) and animation clips
   ───────────────────────────────────────────────────────────── */
-  gallery: [
-    /* ── 3D MODELS ── */
-    {
-      type: "model3d",
-      model: "assets/Models/CascoMandalorian.glb",
-      poster: "",
-      caption: "Casco Mandaloriano — modelo 3D rigged",
-      project: "The Secret Dungeon"
-    },
-
-    /* ── ANIMATION VIDEOS ── */
-    {
-      type: "video",
-      video: "assets/images/gallery/BoxingAnim.mov",
-      caption: "Boxing animation — character rig",
-      project: "The Secret Dungeon"
-    },
-    {
-      type: "video",
-      video: "assets/images/gallery/IdleAnim.mov",
-      caption: "Idle animation — character rig",
-      project: "The Secret Dungeon"
-    },
-
-  ],
-
-  builds: [
-    {
-      name: "The Secret Dungeon",
-      platform: "WIN64 · itch.io",
-      engine: "Unreal",
-      icon: "SD",
-      file: "https://daniel1603g.itch.io/the-secret-dungeon",
-      source: null
-    },
-    {
-      name: "Galactic Defenders",
-      platform: "WIN64 · itch.io",
-      engine: "Unity",
-      icon: "GD",
-      file: "https://daniel1603g.itch.io/galactic-defender",
-      source: null
-    }
-  ],
-
-  videos: [
-    {
-      title: "The Secret Dungeon — Intro",
-      note: "2024",
-      video: "assets/videos/Intro-SecretDungeon.mp4"
-    }
+  art: [
+    { type: "model3d", src: "assets/Models/CascoMandalorian.glb", caption: "Mandalorian helmet — 3D model" },
+    { type: "video",   src: "assets/images/gallery/BoxingAnim.mov", caption: "Boxing animation — character rig" },
+    { type: "video",   src: "assets/images/gallery/IdleAnim.mov",   caption: "Idle animation — character rig" },
+    { type: "video",   src: "assets/videos/Intro-SecretDungeon.mp4", caption: "The Secret Dungeon — intro" }
   ]
 };
