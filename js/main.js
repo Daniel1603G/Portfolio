@@ -24,9 +24,16 @@
   }
   const collapsed = loadCollapsed();
 
+  const ART_KEY = 'dg-art-open';
+  let artState = {};
+  try { artState = JSON.parse(localStorage.getItem(ART_KEY)) || {}; } catch { /* storage unavailable */ }
+  function saveArtState() {
+    try { localStorage.setItem(ART_KEY, JSON.stringify(artState)); } catch { /* storage unavailable */ }
+  }
+
   /* ── PROJECTS ── */
   function coverHTML(p) {
-    const engine = (p.meta.find(m => m[0] === 'Engine') || ['', ''])[1].split(',')[0];
+    const engine = p.coverLabel || (p.meta.find(m => m[0] === 'Engine') || ['', ''])[1].split(',')[0];
     const inner = p.cover
       ? `<img src="${esc(p.cover)}" alt="${esc(p.title)} cover" loading="lazy" />`
       : `<div class="proj-cover-ph"><strong>${esc(p.title)}</strong><span>${esc(engine)}</span></div>`;
@@ -44,7 +51,7 @@
       : '';
     const desc = p.desc.map(d => `<p>${esc(d)}</p>`).join('');
     const breakdown = p.breakdown
-      ? `<details class="breakdown"><summary>AI breakdown — ${p.breakdown.length} systems</summary><dl>${
+      ? `<details class="breakdown"><summary>${esc(p.breakdownTitle || 'AI breakdown')} — ${p.breakdown.length} ${p.breakdownTitle ? 'points' : 'systems'}</summary><dl>${
           p.breakdown.map(b => `<dt>${esc(b.label)}</dt><dd>${esc(b.body)}</dd>`).join('')
         }</dl></details>`
       : '';
@@ -59,7 +66,7 @@
         <svg class="repo-icon" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 7V5a4 4 0 118 0v2h1v8H3V7h1zm2 0h4V5a2 2 0 10-4 0v2z"/></svg>
         <span class="repo-main">
           <span class="repo-name">${esc(repo)}</span>
-          <span class="repo-commit">Private team repository · code available on request</span>
+          <span class="repo-commit">Private repository · code available on request</span>
         </span>
       </div>` : repo ? `
       <a class="repo" ${ext(L.source)} data-repo="${esc(repo)}">
@@ -102,13 +109,18 @@
     list.innerHTML = DATA.projects.map(projectHTML).join('');
     jump.innerHTML = DATA.projects.map(p => `<a href="#${esc(p.id)}">${esc(p.title)}</a>`).join('');
 
-    list.addEventListener('click', e => {
+    const soft = document.getElementById('software-list');
+    if (soft) soft.innerHTML = (DATA.software || []).map(projectHTML).join('');
+
+    const onHeadClick = e => {
       const head = e.target.closest('.proj-head');
       if (!head) return;
       setCollapsed(head.closest('.proj'), head.getAttribute('aria-expanded') === 'true');
       saveCollapsed(collapsed);
       syncToggleAll();
-    });
+    };
+    list.addEventListener('click', onHeadClick);
+    if (soft) soft.addEventListener('click', onHeadClick);
 
     // jumping to a collapsed project opens it
     jump.addEventListener('click', e => {
@@ -125,7 +137,7 @@
     const toggleAll = document.getElementById('toggle-all');
     toggleAll.addEventListener('click', () => {
       const collapse = toggleAll.getAttribute('aria-pressed') !== 'true';
-      document.querySelectorAll('.proj').forEach(card => setCollapsed(card, collapse));
+      document.querySelectorAll('#proj-list .proj').forEach(card => setCollapsed(card, collapse));
       saveCollapsed(collapsed);
       syncToggleAll();
     });
@@ -189,8 +201,8 @@
   function syncToggleAll() {
     const btn = document.getElementById('toggle-all');
     if (!btn) return;
-    const all = document.querySelectorAll('.proj').length;
-    const allCollapsed = all > 0 && document.querySelectorAll('.proj.collapsed').length === all;
+    const all = document.querySelectorAll('#proj-list .proj').length;
+    const allCollapsed = all > 0 && document.querySelectorAll('#proj-list .proj.collapsed').length === all;
     btn.setAttribute('aria-pressed', String(allCollapsed));
     btn.textContent = allCollapsed ? 'Expand all' : 'Collapse all';
   }
@@ -199,12 +211,55 @@
   function renderArt() {
     const grid = document.getElementById('art-grid');
     if (!grid) return;
-    grid.innerHTML = DATA.art.map(a => {
+    const item = a => {
+      const anim = a.animations ? ` animation-name="${esc(a.animations[0][1])}" autoplay` : '';
       const media = a.type === 'model3d'
-        ? `<model-viewer src="${esc(a.src)}" alt="${esc(a.caption)}" camera-controls auto-rotate shadow-intensity="1" exposure="1.1" loading="lazy"></model-viewer>`
+        ? `<model-viewer src="${esc(a.src)}" alt="${esc(a.caption)}" camera-controls auto-rotate auto-rotate-delay="0" rotation-per-second="20deg" interaction-prompt="none" shadow-intensity="1" exposure="1.1" loading="lazy"${anim}></model-viewer>`
         : `<video src="${esc(a.src)}" muted loop playsinline preload="metadata" controls></video>`;
-      return `<figure class="art-item reveal">${media}<figcaption>${esc(a.caption)}</figcaption></figure>`;
-    }).join('');
+      const buttons = a.animations
+        ? `<div class="anim-btns" role="group" aria-label="Animations">${a.animations.map(([label, clip], i) =>
+            `<button type="button" class="anim-btn" data-clip="${esc(clip)}" aria-pressed="${i === 0}">${esc(label)}</button>`).join('')}</div>`
+        : '';
+      return `<figure class="art-item${a.wide ? ' art-item--wide' : ''}">${media}${buttons}<figcaption>${esc(a.caption)}</figcaption></figure>`;
+    };
+
+    // each section starts at its data default; a viewer's own toggles win
+    const isOpen = g => (artState[g.id] !== undefined ? artState[g.id] : !!g.open);
+    grid.innerHTML = DATA.art.map(g => `
+      <section class="art-sec reveal${isOpen(g) ? '' : ' collapsed'}" id="${esc(g.id)}">
+        <button class="art-head" type="button" aria-expanded="${isOpen(g)}" aria-controls="${esc(g.id)}-body">
+          <span class="proj-caret" aria-hidden="true">▼</span>
+          <span class="art-head-text">
+            <span class="art-title">${esc(g.title)}</span>
+            <span class="art-sub">${esc(g.sub || '')}</span>
+          </span>
+          <span class="art-count">${g.items.length} ${g.items.length === 1 ? 'item' : 'items'}</span>
+        </button>
+        <div class="art-body" id="${esc(g.id)}-body">
+          <div class="art-body-inner"><div class="art-items">${g.items.map(item).join('')}</div></div>
+        </div>
+      </section>`).join('');
+
+    grid.addEventListener('click', e => {
+      const head = e.target.closest('.art-head');
+      if (head) {
+        const sec = head.closest('.art-sec');
+        const open = sec.classList.contains('collapsed');
+        sec.classList.toggle('collapsed', !open);
+        head.setAttribute('aria-expanded', String(open));
+        artState[sec.id] = open;
+        saveArtState();
+        return;
+      }
+      const btn = e.target.closest('.anim-btn');
+      if (!btn) return;
+      const fig = btn.closest('.art-item');
+      const mv = fig.querySelector('model-viewer');
+      mv.animationName = btn.dataset.clip;
+      mv.currentTime = 0;
+      mv.play();
+      fig.querySelectorAll('.anim-btn').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    });
 
     // autoplay muted clips only while visible
     if (!reduceMotion && 'IntersectionObserver' in window) {

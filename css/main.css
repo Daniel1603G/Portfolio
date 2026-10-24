@@ -290,12 +290,43 @@ body::before {
 .skill-tags p { font-size: 14px; }
 
 /* ── ART ── */
-.art-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 24px; }
+.art-grid { display: flex; flex-direction: column; gap: 16px; margin-top: 8px; }
+
+.art-sec { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.art-head {
+  display: flex; align-items: center; gap: 12px; width: 100%;
+  padding: 18px 20px; text-align: left; transition: background .2s;
+}
+.art-head:hover { background: var(--surface-2); }
+.art-head-text { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.art-title { font-family: var(--f-display); font-size: 20px; font-weight: 700; }
+.art-sub { font-size: 13px; color: var(--text-2); }
+.art-count { font-family: var(--f-mono); font-size: 12px; color: var(--text-3); white-space: nowrap; }
+.art-body { display: grid; grid-template-rows: 1fr; transition: grid-template-rows .35s var(--ease); }
+.art-body-inner { overflow: hidden; min-height: 0; }
+.art-items {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;
+  padding: 4px 20px 20px; border-top: 1px solid var(--border); padding-top: 20px;
+}
+.art-sec.collapsed .art-body { grid-template-rows: 0fr; }
+.art-sec.collapsed .proj-caret { transform: rotate(-90deg); }
+.art-sec.collapsed .art-items { visibility: hidden; }
 .art-item { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
 .art-item model-viewer, .art-item video {
   width: 100%; aspect-ratio: 16 / 10; height: auto; background: #0c0e0f; object-fit: cover;
 }
 .art-item figcaption { padding: 12px 16px; font-size: 13px; color: var(--text-2); }
+.art-item { background: var(--bg-2); }
+.art-item--wide { grid-column: 1 / -1; }
+.art-item--wide model-viewer { aspect-ratio: 16 / 8; }
+.anim-btns { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 16px 0; }
+.anim-btn {
+  padding: 5px 11px; font-size: 12.5px; border-radius: 4px;
+  border: 1px solid var(--border-2); color: var(--text-2); background: var(--bg-2);
+  transition: color .2s, border-color .2s, background .2s;
+}
+.anim-btn:hover { color: var(--text); border-color: var(--text-2); }
+.anim-btn[aria-pressed="true"] { color: var(--bg); background: var(--text); border-color: var(--text); }
 
 /* ── EDUCATION ── */
 .edu {
@@ -351,7 +382,9 @@ body::before {
   .hero { padding-top: 56px; }
   .stats { grid-template-columns: repeat(2, 1fr); }
   .stat:nth-child(3) { border-left: 0; padding-left: 0; }
-  .about-cols, .skills-grid, .skill-tags, .art-grid { grid-template-columns: 1fr; }
+  .about-cols, .skills-grid, .skill-tags, .art-items { grid-template-columns: 1fr; }
+  .art-items { padding: 16px; }
+  .art-item--wide model-viewer { aspect-ratio: 4 / 3; }
   .edu { flex-direction: column; }
   .footer { flex-direction: column; }
   .wrap { padding: 0 16px; }

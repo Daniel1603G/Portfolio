@@ -127,12 +127,84 @@ window.PORTFOLIO_DATA = {
   ],
 
   /* ─────────────────────────────────────────────────────────────
-     ART — 3D models (.glb) and animation clips
+     SOFTWARE — non-game personal projects (same card format)
+  ───────────────────────────────────────────────────────────── */
+  software: [
+    {
+      id: "comanda",
+      title: "Comanda",
+      status: "MVP complete",
+      live: true,
+      cover: null,
+      coverLabel: "Restaurant management · PWA",
+      meta: [
+        ["Role",     "Solo developer — architecture, backend & frontend"],
+        ["Stack",    ".NET 10, React 19 + TypeScript, PostgreSQL"],
+        ["Workflow", "AI-assisted development with Claude Code"],
+        ["Period",   "Sep 2026 – present"]
+      ],
+      systems: ["Modular monolith", "Event-driven (outbox)", "Offline-first PWA", "Real-time (SignalR)", "Multi-tenant (RLS)", "E-invoicing (ARCA)", "Thermal printing (ESC/POS)", "CI + E2E tests"],
+      desc: [
+        "Management system for restaurants and bars that keeps working when the internet goes down. It brings tables, orders, a kitchen display, cash register, payments, Argentine e-invoicing and recipe-based stock into one installable web app.",
+        "Each role sees only what it needs, in real time: waiters take orders from their phone (even offline, syncing later without duplicates), the kitchen gets tickets by station, the cashier splits bills and invoices, and the owner gets reports and an audit log of every sensitive action."
+      ],
+      breakdownTitle: "Engineering highlights",
+      breakdown: [
+        { label: "Architecture",   body: "Modular monolith with vertical modules that only talk through integration events (Wolverine with transactional outbox). Architecture tests enforce the module boundaries." },
+        { label: "Offline mode",   body: "Each device queues idempotent commands while disconnected and replays them on reconnect, so no order is lost or duplicated." },
+        { label: "Multi-tenant",   body: "PostgreSQL row-level security isolates every business's data at the database level, with optimistic concurrency so two waiters can't overwrite the same table." },
+        { label: "Quality",        body: "Unit, integration (Testcontainers), end-to-end and accessibility tests (Playwright) in CI. Load-tested at 3× peak hour with k6: p95 of 178 ms and zero errors. Security reviewed against OWASP ASVS level 2." }
+      ],
+      links: {
+        source: "https://github.com/Daniel1603G/Proyecto-personal",
+        sourcePrivate: true
+      }
+    }
+  ],
+
+  /* ─────────────────────────────────────────────────────────────
+     ART — collapsible sections of 3D models (.glb) and clips.
+     open: whether the section starts expanded.
   ───────────────────────────────────────────────────────────── */
   art: [
-    { type: "model3d", src: "assets/Models/CascoMandalorian.glb", caption: "Mandalorian helmet — 3D model" },
-    { type: "video",   src: "assets/images/gallery/BoxingAnim.mov", caption: "Boxing animation — character rig" },
-    { type: "video",   src: "assets/images/gallery/IdleAnim.mov",   caption: "Idle animation — character rig" },
-    { type: "video",   src: "assets/videos/Intro-SecretDungeon.mp4", caption: "The Secret Dungeon — intro" }
+    {
+      id: "art-enemies", title: "Enemies", sub: "Deep Forge · modeled, rigged & animated in Blender", open: true,
+      items: [
+        {
+          type: "model3d", wide: true,
+          src: "assets/Models/deep-forge/enemy-dash.glb",
+          caption: "Dash enemy",
+          animations: [
+            ["Idle", "Idle"], ["Move", "MoveNew"], ["Spin", "Spining"], ["Attack", "Attack"],
+            ["Post attack", "PostAttackNew"], ["Charge", "Idle3 O Futuro Attack"],
+            ["Idle 2", "Idle2"], ["Idle 3", "Idle3"], ["Death", "Death"], ["Death 2", "Death2"], ["Death 3", "Death3"]
+          ]
+        }
+      ]
+    },
+    {
+      id: "art-buildings", title: "Buildings", sub: "Deep Forge · Tier 1 and Tier 2 upgrades", open: false,
+      items: [
+        { type: "model3d", src: "assets/Models/deep-forge/house-t1.glb",   caption: "House · Tier 1" },
+        { type: "model3d", src: "assets/Models/deep-forge/house-t2.glb",   caption: "House · Tier 2" },
+        { type: "model3d", src: "assets/Models/deep-forge/forge-t1.glb",   caption: "Forge · Tier 1" },
+        { type: "model3d", src: "assets/Models/deep-forge/forge-t2.glb",   caption: "Forge · Tier 2" },
+        { type: "model3d", src: "assets/Models/deep-forge/smithy-t1.glb",  caption: "Smithy · Tier 1" },
+        { type: "model3d", src: "assets/Models/deep-forge/smithy-t2.glb",  caption: "Smithy · Tier 2" },
+        { type: "model3d", src: "assets/Models/deep-forge/alchemy-t1.glb", caption: "Alchemy lab · Tier 1" },
+        { type: "model3d", src: "assets/Models/deep-forge/alchemy-t2.glb", caption: "Alchemy lab · Tier 2" },
+        { type: "model3d", src: "assets/Models/deep-forge/market.glb",     caption: "Market stall" },
+        { type: "model3d", src: "assets/Models/deep-forge/workshop.glb",   caption: "Workshop" }
+      ]
+    },
+    {
+      id: "art-other", title: "Other work", sub: "Props, rigs and animation", open: false,
+      items: [
+        { type: "model3d", src: "assets/Models/CascoMandalorian.glb", caption: "Mandalorian helmet — 3D model" },
+        { type: "video", src: "assets/images/gallery/BoxingAnim.mov", caption: "Boxing animation — character rig" },
+        { type: "video", src: "assets/images/gallery/IdleAnim.mov",   caption: "Idle animation — character rig" },
+        { type: "video", src: "assets/videos/Intro-SecretDungeon.mp4", caption: "The Secret Dungeon — intro" }
+      ]
+    }
   ]
 };
